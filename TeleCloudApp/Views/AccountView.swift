@@ -58,7 +58,7 @@ struct AccountView: View {
                         .buttonStyle(.borderedProminent)
                         .disabled(apiID.isEmpty || apiHash.isEmpty)
                         if model.hasCredentials {
-                            Button("Resume Setup") { Task { await model.resumeLogin() } }
+                            Button(DriveModel.folderMode ? "Resume Telegram Session" : "Resume Setup") { Task { await model.resumeLogin() } }
                         }
                     }
                 } header: {
@@ -130,8 +130,15 @@ struct AccountView: View {
             }
         case .closed:
             Section("Session closed") {
-                Text("Close setup to start a new Telegram session.")
-                    .foregroundStyle(.secondary)
+                if DriveModel.folderMode {
+                    Text("Telegram closed the session. Reconnect to resume using the saved session.")
+                        .foregroundStyle(.secondary)
+                    Button("Reconnect to Telegram") { Task { await model.resumeLogin() } }
+                        .disabled(model.operation != nil || model.watchingFolder)
+                } else {
+                    Text("Close setup to start a new Telegram session.")
+                        .foregroundStyle(.secondary)
+                }
             }
         case .failed(let message):
             Section("Session unavailable") {

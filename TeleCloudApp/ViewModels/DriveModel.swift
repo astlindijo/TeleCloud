@@ -4,6 +4,7 @@ import FileProvider
 import Network
 import Observation
 import ServiceManagement
+import Security
 import TeleCloudCore
 import TelegramKit
 
@@ -76,7 +77,7 @@ final class DriveModel {
     }
 
     @ObservationIgnored private var environment: CoreEnvironment?
-    @ObservationIgnored private var testDirectory: URL?
+    @ObservationIgnored private var restoredFolderSession = false
     @ObservationIgnored private var session: TelegramSession?
     @ObservationIgnored private var authorizationWatch: Task<Void, Never>?
     @ObservationIgnored private var localMeasurement: Task<Void, Never>?
@@ -179,21 +180,12 @@ final class DriveModel {
             }) else { throw AppError.invalidAPIHash }
             await closeSession()
             if Self.folderMode {
-                guard let library = Bundle.main.privateFrameworksURL?.appendingPathComponent("libtdjson.dylib") else {
-                    throw AppError.missingSession
-                }
-                let folder = FileManager.default.temporaryDirectory.appendingPathComponent("TeleCloud-connection-\(UUID())")
-                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false,
-                                                        attributes: [.posixPermissions: 0o700])
-                let key = SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
-                let credentials = TelegramCredentials(apiID: apiID, apiHash: apiHash, databaseKey: key)
-                do {
-                    watch(try await TelegramSession(libraryURL: library, directory: folder, credentials: credentials))
-                    testDirectory = folder
-                } catch {
-                    try? FileManager.default.removeItem(at: folder)
-                    throw error
-                }
+                let old = try FolderSessionKeychain.read()
+                let key = old?.databaseKey ?? SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
+                let saved = FolderSessionKeychain.Credentials(apiID: apiID, apiHash: apiHash, databaseKey: key)
+                try FolderSessionKeychain.save(saved, replacing: old != nil)
+                hasCredentials = true
+                try await openFolderSession(saved)
             } else if let environment {
                 watch(try await environment.beginLogin(apiID: apiID, apiHash: apiHash))
             }
@@ -275,10 +267,37 @@ final class DriveModel {
         }
     }
 
+    func restoreFolderSession() async {
+        guard Self.folderMode, !restoredFolderSession else { return }
+        restoredFolderSession = true
+        await resumeLogin()
+    }
+
     func resumeLogin() async {
-        await perform("Opening Telegram session…") { environment in
-            watch(try await environment.openSession())
+        if Self.folderMode {
+            await performLogin("Opening Telegram session…") {
+                guard let saved = try FolderSessionKeychain.read() else {
+                    hasCredentials = false
+                    return
+                }
+                hasCredentials = true
+                await closeSession()
+                try await openFolderSession(saved)
+            }
+        } else {
+            await perform("Opening Telegram session…") { environment in
+                watch(try await environment.openSession())
+            }
         }
+    }
+
+    private func openFolderSession(_ saved: FolderSessionKeychain.Credentials) async throws {
+        guard let library = Bundle.main.privateFrameworksURL?.appendingPathComponent("libtdjson.dylib") else {
+            throw AppError.missingSession
+        }
+        let directory = URL.applicationSupportDirectory.appendingPathComponent("TeleCloud/Telegram", isDirectory: true)
+        let credentials = TelegramCredentials(apiID: saved.apiID, apiHash: saved.apiHash, databaseKey: saved.databaseKey)
+        watch(try await TelegramSession(libraryURL: library, directory: directory, credentials: credentials))
     }
 
     func submitAuthorization(_ value: String) async {
@@ -304,6 +323,8 @@ final class DriveModel {
             await folderTask?.value
             if Self.folderMode, let session, await session.authorizationState() == .ready {
                 try await session.logout()
+                try FolderSessionKeychain.remove()
+                hasCredentials = false
             }
             await closeSession()
         }
@@ -826,21 +847,24 @@ final class DriveModel {
         authorizationWatch = Task { [weak self] in
             for await state in await session.authorizationStates() {
                 guard !Task.isCancelled, let self else { return }
+                if DriveModel.folderMode, self.state == .ready, state != .ready {
+                    self.stopFolderUploads()
+                }
                 self.state = state
             }
         }
     }
 
+    func prepareToQuit() async {
+        stopFolderUploads()
+        await folderTask?.value
+        await closeSession()
+    }
+
     private func closeSession() async {
         authorizationWatch?.cancel()
         authorizationWatch = nil
-        if let session {
-            await session.close()
-            if let testDirectory, await session.authorizationState() == .closed {
-                try? FileManager.default.removeItem(at: testDirectory)
-            }
-        }
-        testDirectory = nil
+        if let session { await session.close() }
         uploadChannel = nil
         folderStatus = nil
         folderSessionError = nil
@@ -900,5 +924,52 @@ private enum AppError: LocalizedError {
         case .uploadSuspended: "Retry the stopped upload in Transfers before syncing."
         case .appGroupUnavailable: "TeleCloud could not access its shared container. Check the app’s signing and App Group configuration."
         }
+    }
+}
+
+
+/// The standalone build uses the per-user macOS login Keychain. Provisioned
+/// File Provider builds continue to use their shared data-protection Keychain.
+private enum FolderSessionKeychain {
+    struct Credentials: Codable {
+        let apiID: Int32
+        let apiHash: String
+        let databaseKey: Data
+    }
+
+    private static var query: [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword,
+         kSecAttrService as String: "com.telecloud.TeleCloud.folder-session",
+         kSecAttrAccount as String: "telegram"]
+    }
+
+    static func read() throws -> Credentials? {
+        var attributes = query
+        attributes[kSecReturnData as String] = true
+        attributes[kSecMatchLimit as String] = kSecMatchLimitOne
+        var result: CFTypeRef?
+        let status = SecItemCopyMatching(attributes as CFDictionary, &result)
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess, let data = result as? Data else { throw DriveError.keychain(status) }
+        return try JSONDecoder().decode(Credentials.self, from: data)
+    }
+
+    static func save(_ credentials: Credentials, replacing: Bool) throws {
+        let data = try JSONEncoder().encode(credentials)
+        var attributes = query
+        attributes[kSecValueData as String] = data
+        let status = SecItemAdd(attributes as CFDictionary, nil)
+        if status == errSecDuplicateItem {
+            guard replacing else { throw DriveError.busy }
+            let updated = SecItemUpdate(query as CFDictionary, [kSecValueData as String: data] as CFDictionary)
+            guard updated == errSecSuccess else { throw DriveError.keychain(updated) }
+        } else if status != errSecSuccess {
+            throw DriveError.keychain(status)
+        }
+    }
+
+    static func remove() throws {
+        let status = SecItemDelete(query as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else { throw DriveError.keychain(status) }
     }
 }

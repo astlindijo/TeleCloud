@@ -16,6 +16,8 @@ if [[ "$(xcode-select -p)" == /Library/Developer/CommandLineTools &&
       -d /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk ]]; then
     sdk=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk
 fi
+version="$(awk '/^MARKETING_VERSION = / { print $3 }' Config/Shared.xcconfig)"
+build="$(awk '/^CURRENT_PROJECT_VERSION = / { print $3 }' Config/Shared.xcconfig)"
 common=(-sdk "$sdk" -target arm64-apple-macos15 -swift-version 6 -warnings-as-errors -module-cache-path "${CLANG_MODULE_CACHE_PATH:-$work/modules}" -O)
 mkdir -p "$contents/"{MacOS,Frameworks,Resources/ThirdPartyNotices} "$provider/MacOS"
 
@@ -43,8 +45,8 @@ for target in App Provider; do
     fi
     sed -e 's/$(DEVELOPMENT_LANGUAGE)/en/g' -e "s/\$(EXECUTABLE_NAME)/$name/g" \
         -e "s/\$(PRODUCT_BUNDLE_IDENTIFIER)/$identifier/g" -e "s/\$(PRODUCT_NAME)/$name/g" \
-        -e "s/\$(PRODUCT_MODULE_NAME)/$name/g" -e 's/$(MARKETING_VERSION)/0.1.0/g' \
-        -e 's/$(CURRENT_PROJECT_VERSION)/1/g' -e 's/$(MACOSX_DEPLOYMENT_TARGET)/15.0/g' \
+        -e "s/\$(PRODUCT_MODULE_NAME)/$name/g" -e "s/\$(MARKETING_VERSION)/$version/g" \
+        -e "s/\$(CURRENT_PROJECT_VERSION)/$build/g" -e 's/$(MACOSX_DEPLOYMENT_TARGET)/15.0/g' \
         "Config/$target-Info.plist" > "$dir/Info.plist"
     plutil -remove TeleCloudAppGroup "$dir/Info.plist"
     plutil -remove TeleCloudKeychainGroup "$dir/Info.plist"

@@ -66,6 +66,19 @@ struct TelegramKitTests {
         await session.close()
     }
 
+    @Test func aNetworkFailureAndNormalCloseDoNotLogOut() async throws {
+        let fixture = AuthFixture(mode: .offline)
+        let session = await makeSession(fixture)
+        try await session.waitUntilReady()
+        await #expect(throws: TelegramError.rejected(code: 500)) {
+            try await session.waitUntilConnected()
+        }
+        #expect(await session.authorizationState() == .ready)
+        await session.close()
+        #expect(await session.authorizationState() == .closed)
+        #expect(!fixture.requestTypes().contains("logOut"))
+    }
+
     @Test func cleanupRevokesOnlyTheSelectedConfirmedBlockMessages() async throws {
         let fixture = AuthFixture(mode: .restored)
         let session = await makeSession(fixture)

@@ -1,0 +1,588 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A02C1B121921100000001003 /* TeleCloud.icns in Resources */ = {isa = PBXBuildFile; fileRef = A02C1B121921100000001002 /* TeleCloud.icns */; };
+		0B868DD3FFBB6684908C660F /* TelegramKit in Frameworks */ = {isa = PBXBuildFile; productRef = D653E1923B3312DC9EEE6712 /* TelegramKit */; };
+		0FC9F558612345D1690EC274 /* TeleCloudCore in Frameworks */ = {isa = PBXBuildFile; productRef = 55DDEA7C34050382EC8EA45E /* TeleCloudCore */; };
+		1E012F5B0E2AB2D8AA0FA358 /* FileProviderExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7AD8D57076282C8D46E7D8 /* FileProviderExtension.swift */; };
+		23D52B44F50A947E132F7989 /* AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9144028FE18A39CBAD94D64 /* AccountView.swift */; };
+		24395613DD80C28E4A6F77A7 /* FileProviderEnumerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F989CFC9F483083AA84F5B /* FileProviderEnumerator.swift */; };
+		26721FB59CFBDD89DA587A0A /* MainWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48A307F8689FE26321E1648 /* MainWindow.swift */; };
+		3FB0F419E1FF4AFC6DF2641A /* TelegramKit in Frameworks */ = {isa = PBXBuildFile; productRef = C357BEF241578FCFE9AD88E3 /* TelegramKit */; };
+		53F68BF916120E150A28F076 /* TeleCloudApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35C1F232C765377D97E88BE /* TeleCloudApp.swift */; };
+		74D131393D253C0B2B00313D /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 41AC9701088E9FBA3A0F4DB0 /* Cocoa.framework */; };
+		7D366F1912DBBA21FFBA45FC /* DriveModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 966B6243AB82DFE21EE925C9 /* DriveModel.swift */; };
+		83135A326BAC35BAB76BBE99 /* TeleCloudCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC5745DBB1B23161627284B /* TeleCloudCore */; };
+		89951FD4985A9BBA643B27DA /* TeleCloudFileProvider.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 5EBD26EFC79CF70A63A6E415 /* TeleCloudFileProvider.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A34D906E40007E1B2B36A866 /* StorageSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 027D641D8A88A6FFAF787331 /* StorageSettings.swift */; };
+		AC69F97C907364A3C8951EF5 /* TeleCloudMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7455FC3F4AF54B3CA7DA97 /* TeleCloudMenu.swift */; };
+		DA72A6E2DEB40DFD56B06860 /* FileProviderTasks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 551E7D9188C9C830980E3ED3 /* FileProviderTasks.swift */; };
+		EC8589B74853883194309AA4 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 41AC9701088E9FBA3A0F4DB0 /* Cocoa.framework */; };
+		F8B485FF522618E4B0C0BF9D /* FinderDomain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D93D9F47EF55A2D5F38C177 /* FinderDomain.swift */; };
+		FA62C8FBA12D1737A51209BE /* FileProviderItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B9FDC174F88333D12A73588 /* FileProviderItem.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		94FEC728733BE2F3C3E7ED58 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5C3C2E4C0AF42E05FAF659D6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F6A2CCD1A27C1FFBC7A0A7A0;
+			remoteInfo = TeleCloudFileProvider;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CA1D04AC5621520715B8AD2E /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				89951FD4985A9BBA643B27DA /* TeleCloudFileProvider.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A02C1B121921100000001002 /* TeleCloud.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = TeleCloud.icns; path = TeleCloudApp/Resources/TeleCloud.icns; sourceTree = SOURCE_ROOT; };
+		027D641D8A88A6FFAF787331 /* StorageSettings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StorageSettings.swift; path = Settings/StorageSettings.swift; sourceTree = "<group>"; };
+		1F7AD8D57076282C8D46E7D8 /* FileProviderExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileProviderExtension.swift; sourceTree = "<group>"; };
+		24BB3956209F347AC35BF21D /* Provider.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Provider.entitlements; sourceTree = "<group>"; };
+		41AC9701088E9FBA3A0F4DB0 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		41F5023A004FC2578A1E591E /* TeleCloud.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TeleCloud.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D93D9F47EF55A2D5F38C177 /* FinderDomain.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FinderDomain.swift; path = App/FinderDomain.swift; sourceTree = "<group>"; };
+		551E7D9188C9C830980E3ED3 /* FileProviderTasks.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileProviderTasks.swift; sourceTree = "<group>"; };
+		5EBD26EFC79CF70A63A6E415 /* TeleCloudFileProvider.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TeleCloudFileProvider.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7B9FDC174F88333D12A73588 /* FileProviderItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileProviderItem.swift; sourceTree = "<group>"; };
+		966B6243AB82DFE21EE925C9 /* DriveModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DriveModel.swift; path = ViewModels/DriveModel.swift; sourceTree = "<group>"; };
+		B48A307F8689FE26321E1648 /* MainWindow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MainWindow.swift; path = Views/MainWindow.swift; sourceTree = "<group>"; };
+		C35C1F232C765377D97E88BE /* TeleCloudApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TeleCloudApp.swift; path = App/TeleCloudApp.swift; sourceTree = "<group>"; };
+		CD560FA764ED5892C3C47DCC /* App-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "App-Info.plist"; sourceTree = "<group>"; };
+		D799DBF6C0D93388E6733D92 /* Provider-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Provider-Info.plist"; sourceTree = "<group>"; };
+		D8F24DCFBC3E3D00580FABC4 /* App.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		D9144028FE18A39CBAD94D64 /* AccountView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AccountView.swift; path = Views/AccountView.swift; sourceTree = "<group>"; };
+		F40F601878BC6F6894CAE932 /* Shared.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		F9F989CFC9F483083AA84F5B /* FileProviderEnumerator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileProviderEnumerator.swift; sourceTree = "<group>"; };
+		FB7455FC3F4AF54B3CA7DA97 /* TeleCloudMenu.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TeleCloudMenu.swift; path = MenuBar/TeleCloudMenu.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		97E2567B07186CC6646CBC63 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				74D131393D253C0B2B00313D /* Cocoa.framework in Frameworks */,
+				0FC9F558612345D1690EC274 /* TeleCloudCore in Frameworks */,
+				0B868DD3FFBB6684908C660F /* TelegramKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DF1DBF83322B362B17254230 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EC8589B74853883194309AA4 /* Cocoa.framework in Frameworks */,
+				83135A326BAC35BAB76BBE99 /* TeleCloudCore in Frameworks */,
+				3FB0F419E1FF4AFC6DF2641A /* TelegramKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0C238A506CFA62028D09E2E2 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A02C1B121921100000001002 /* TeleCloud.icns */,
+				D8F24DCFBC3E3D00580FABC4 /* App.entitlements */,
+				CD560FA764ED5892C3C47DCC /* App-Info.plist */,
+				24BB3956209F347AC35BF21D /* Provider.entitlements */,
+				D799DBF6C0D93388E6733D92 /* Provider-Info.plist */,
+				F40F601878BC6F6894CAE932 /* Shared.xcconfig */,
+			);
+			name = Config;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		1365477EDC5A4370D3F53390 = {
+			isa = PBXGroup;
+			children = (
+				0C238A506CFA62028D09E2E2 /* Config */,
+				81E8FB828653168A7CFAF627 /* Frameworks */,
+				AC784F831F091ADFAF91DBD5 /* Products */,
+				B2EE7A3340FAED198BEB730E /* TeleCloudApp */,
+				D6E616363F3AD55E0B549BCD /* TeleCloudFileProvider */,
+			);
+			sourceTree = "<group>";
+		};
+		50ADD7C422635A4A0BDD3E4A /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				41AC9701088E9FBA3A0F4DB0 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		81E8FB828653168A7CFAF627 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				50ADD7C422635A4A0BDD3E4A /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AC784F831F091ADFAF91DBD5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				41F5023A004FC2578A1E591E /* TeleCloud.app */,
+				5EBD26EFC79CF70A63A6E415 /* TeleCloudFileProvider.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B2EE7A3340FAED198BEB730E /* TeleCloudApp */ = {
+			isa = PBXGroup;
+			children = (
+				D9144028FE18A39CBAD94D64 /* AccountView.swift */,
+				966B6243AB82DFE21EE925C9 /* DriveModel.swift */,
+				4D93D9F47EF55A2D5F38C177 /* FinderDomain.swift */,
+				B48A307F8689FE26321E1648 /* MainWindow.swift */,
+				027D641D8A88A6FFAF787331 /* StorageSettings.swift */,
+				C35C1F232C765377D97E88BE /* TeleCloudApp.swift */,
+				FB7455FC3F4AF54B3CA7DA97 /* TeleCloudMenu.swift */,
+			);
+			name = TeleCloudApp;
+			path = TeleCloudApp;
+			sourceTree = "<group>";
+		};
+		D6E616363F3AD55E0B549BCD /* TeleCloudFileProvider */ = {
+			isa = PBXGroup;
+			children = (
+				F9F989CFC9F483083AA84F5B /* FileProviderEnumerator.swift */,
+				1F7AD8D57076282C8D46E7D8 /* FileProviderExtension.swift */,
+				7B9FDC174F88333D12A73588 /* FileProviderItem.swift */,
+				551E7D9188C9C830980E3ED3 /* FileProviderTasks.swift */,
+			);
+			name = TeleCloudFileProvider;
+			path = TeleCloudFileProvider;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0730EDE14D9BBE6620A9298C /* TeleCloud */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 079F0539DDDC4B94A8BB5A7B /* Build configuration list for PBXNativeTarget "TeleCloud" */;
+			buildPhases = (
+				14E3BE5826F1CD5CBEEF8E24 /* Sources */,
+				DF1DBF83322B362B17254230 /* Frameworks */,
+				AF79CFB62037795C8F5AFA13 /* Resources */,
+				CA1D04AC5621520715B8AD2E /* Embed App Extensions */,
+				B30D6DE533EA1D86DFCD2955 /* Embed and sign TDLib */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C37CC59A9B68DAF9699F67DF /* PBXTargetDependency */,
+			);
+			name = TeleCloud;
+			packageProductDependencies = (
+				3FC5745DBB1B23161627284B /* TeleCloudCore */,
+				C357BEF241578FCFE9AD88E3 /* TelegramKit */,
+			);
+			productName = TeleCloud;
+			productReference = 41F5023A004FC2578A1E591E /* TeleCloud.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F6A2CCD1A27C1FFBC7A0A7A0 /* TeleCloudFileProvider */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E506BB9CEA3F9E349141EEC0 /* Build configuration list for PBXNativeTarget "TeleCloudFileProvider" */;
+			buildPhases = (
+				9340DA0295548636939F5C23 /* Sources */,
+				97E2567B07186CC6646CBC63 /* Frameworks */,
+				84C803093F4953B796F781AE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TeleCloudFileProvider;
+			packageProductDependencies = (
+				55DDEA7C34050382EC8EA45E /* TeleCloudCore */,
+				D653E1923B3312DC9EEE6712 /* TelegramKit */,
+			);
+			productName = TeleCloudFileProvider;
+			productReference = 5EBD26EFC79CF70A63A6E415 /* TeleCloudFileProvider.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5C3C2E4C0AF42E05FAF659D6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = 07DA3F326E78D297529A20B3 /* Build configuration list for PBXProject "TeleCloud" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1365477EDC5A4370D3F53390;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				46B51A5C8DEE279211355171 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AC784F831F091ADFAF91DBD5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0730EDE14D9BBE6620A9298C /* TeleCloud */,
+				F6A2CCD1A27C1FFBC7A0A7A0 /* TeleCloudFileProvider */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		84C803093F4953B796F781AE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF79CFB62037795C8F5AFA13 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A02C1B121921100000001003 /* TeleCloud.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		B30D6DE533EA1D86DFCD2955 /* Embed and sign TDLib */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed and sign TDLib";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"${SRCROOT}/Scripts/embed-tdlib.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		14E3BE5826F1CD5CBEEF8E24 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23D52B44F50A947E132F7989 /* AccountView.swift in Sources */,
+				7D366F1912DBBA21FFBA45FC /* DriveModel.swift in Sources */,
+				F8B485FF522618E4B0C0BF9D /* FinderDomain.swift in Sources */,
+				26721FB59CFBDD89DA587A0A /* MainWindow.swift in Sources */,
+				A34D906E40007E1B2B36A866 /* StorageSettings.swift in Sources */,
+				53F68BF916120E150A28F076 /* TeleCloudApp.swift in Sources */,
+				AC69F97C907364A3C8951EF5 /* TeleCloudMenu.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9340DA0295548636939F5C23 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24395613DD80C28E4A6F77A7 /* FileProviderEnumerator.swift in Sources */,
+				1E012F5B0E2AB2D8AA0FA358 /* FileProviderExtension.swift in Sources */,
+				FA62C8FBA12D1737A51209BE /* FileProviderItem.swift in Sources */,
+				DA72A6E2DEB40DFD56B06860 /* FileProviderTasks.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C37CC59A9B68DAF9699F67DF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TeleCloudFileProvider;
+			target = F6A2CCD1A27C1FFBC7A0A7A0 /* TeleCloudFileProvider */;
+			targetProxy = 94FEC728733BE2F3C3E7ED58 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1C2397A9E187BAE93DEB7677 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F40F601878BC6F6894CAE932 /* Shared.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/Provider.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/Provider-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.telecloud.TeleCloud.FileProviderExtension;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+		6A1598362A76755378478812 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		87152294ED2951A786345D30 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CBA91361EEC12A32F49D643C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F40F601878BC6F6894CAE932 /* Shared.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.telecloud.TeleCloud;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
+		EA08DEFE12641800BE1893CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F40F601878BC6F6894CAE932 /* Shared.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/Provider.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/Provider-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.telecloud.TeleCloud.FileProviderExtension;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
+		FE0F08C7FC3676AFD8237FF4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F40F601878BC6F6894CAE932 /* Shared.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.telecloud.TeleCloud;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		079F0539DDDC4B94A8BB5A7B /* Build configuration list for PBXNativeTarget "TeleCloud" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FE0F08C7FC3676AFD8237FF4 /* Debug */,
+				CBA91361EEC12A32F49D643C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		07DA3F326E78D297529A20B3 /* Build configuration list for PBXProject "TeleCloud" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87152294ED2951A786345D30 /* Debug */,
+				6A1598362A76755378478812 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E506BB9CEA3F9E349141EEC0 /* Build configuration list for PBXNativeTarget "TeleCloudFileProvider" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1C2397A9E187BAE93DEB7677 /* Debug */,
+				EA08DEFE12641800BE1893CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		46B51A5C8DEE279211355171 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3FC5745DBB1B23161627284B /* TeleCloudCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 46B51A5C8DEE279211355171 /* XCLocalSwiftPackageReference "." */;
+			productName = TeleCloudCore;
+		};
+		55DDEA7C34050382EC8EA45E /* TeleCloudCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 46B51A5C8DEE279211355171 /* XCLocalSwiftPackageReference "." */;
+			productName = TeleCloudCore;
+		};
+		C357BEF241578FCFE9AD88E3 /* TelegramKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 46B51A5C8DEE279211355171 /* XCLocalSwiftPackageReference "." */;
+			productName = TelegramKit;
+		};
+		D653E1923B3312DC9EEE6712 /* TelegramKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 46B51A5C8DEE279211355171 /* XCLocalSwiftPackageReference "." */;
+			productName = TelegramKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5C3C2E4C0AF42E05FAF659D6 /* Project object */;
+}

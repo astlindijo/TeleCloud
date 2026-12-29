@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleDevelopmentRegion</key><string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key><string>TeleCloud</string>
+    <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key><string>XPC!</string>
+    <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>LSMinimumSystemVersion</key><string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+    <key>TeleCloudAppGroup</key><string>$(TELECLOUD_APP_GROUP)</string>
+    <key>TeleCloudKeychainGroup</key><string>$(TELECLOUD_KEYCHAIN_GROUP)</string>
+    <key>CFBundleIcons</key><dict>
+        <key>CFBundlePrimaryIcon</key><dict>
+            <key>CFBundleSymbolName</key><string>externaldrive.fill</string>
+        </dict>
+    </dict>
+    <key>NSExtension</key><dict>
+        <key>NSExtensionPointIdentifier</key><string>com.apple.fileprovider-nonui</string>
+        <key>NSExtensionPrincipalClass</key><string>$(PRODUCT_MODULE_NAME).FileProviderExtension</string>
+        <key>NSExtensionFileProviderAllowsUserControlledEviction</key><true/>
+        <!-- DriveSync serializes TDLib transfers and journal mutations. -->
+        <key>NSExtensionFileProviderDownloadPipelineDepth</key><integer>1</integer>
+        <key>NSExtensionFileProviderUploadPipelineDepth</key><integer>1</integer>
+        <key>NSExtensionFileProviderMetadataOnlyUploadPipelineDepth</key><integer>1</integer>
+        <key>NSExtensionFileProviderActions</key>
+        <array>
+            <dict>
+                <key>NSExtensionFileProviderActionIdentifier</key>
+                <string>com.telecloud.TeleCloud.keepDownloaded</string>
+                <key>NSExtensionFileProviderActionName</key>
+                <string>Keep Downloaded</string>
+                <key>NSExtensionFileProviderActionActivationRule</key>
+                <string>fileproviderItems.@count &gt; 0 AND SUBQUERY(fileproviderItems, $item, $item.userInfo.teleCloudAvailability == "online").@count == fileproviderItems.@count</string>
+            </dict>
+            <dict>
+                <key>NSExtensionFileProviderActionIdentifier</key>
+                <string>com.telecloud.TeleCloud.allowOnlineOnly</string>
+                <key>NSExtensionFileProviderActionName</key>
+                <string>Allow Online-Only</string>
+                <key>NSExtensionFileProviderActionActivationRule</key>
+                <string>fileproviderItems.@count &gt; 0 AND SUBQUERY(fileproviderItems, $item, $item.userInfo.teleCloudAvailability == "offline").@count == fileproviderItems.@count</string>
+            </dict>
+        </array>
+    </dict>
+</dict></plist>

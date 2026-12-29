@@ -1,0 +1,15 @@
+.build/
+.build-*/
+.swiftpm/
+DerivedData/
+Build/
+Vendor/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.dmg
+*.p12
+*.mobileprovision
+*.provisionprofile
+
+.playwright-mcp/

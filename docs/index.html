@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TeleCloud uploads files from a folder on your Mac to a private Telegram channel. An open-source macOS app by Astlin Dijo.">
+<meta name="theme-color" content="#101c42">
+<title>TeleCloud — A Mac folder for your Telegram uploads</title>
+<link rel="icon" href="assets/telecloud.png" type="image/png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="#home" aria-label="TeleCloud home"><img src="assets/telecloud.png" width="38" height="38" alt="">TeleCloud</a>
+  <nav aria-label="Main"><a href="#setup">Setup</a><a href="https://github.com/astlindijo/TeleCloud">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="home">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> macOS · Apple Silicon</p>
+        <h1 id="title">TeleCloud</h1>
+        <p class="promise">A Mac folder for your Telegram uploads.</p>
+        <p class="intro">Choose a folder and a private Telegram channel. Drop in a file and TeleCloud sends it while the app runs.</p>
+        <a class="download" href="https://github.com/astlindijo/TeleCloud/releases/latest/download/TeleCloud.dmg"><span aria-hidden="true">↓</span> Download for Mac</a>
+        <p class="requirements">macOS 15 or later · Apple Silicon · Open source</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit"></div><img src="assets/telecloud.png" width="512" height="512" alt=""></div>
+    </div>
+  </section>
+  <section class="setup shell" id="setup" aria-labelledby="setup-title">
+    <div>
+      <p class="eyebrow">Set up your first upload</p>
+      <h2 id="setup-title">From your Mac<br>to a private channel.</h2>
+      <p class="support">TeleCloud sends existing and newly added files as Telegram documents. Your local originals stay in the folder.</p>
+    </div>
+    <ol>
+      <li><div><h3>Sign in to Telegram</h3><p>Get an API ID and hash from <a href="https://my.telegram.org">my.telegram.org</a> and enter them in TeleCloud.</p></div></li>
+      <li><div><h3>Choose a private channel</h3><p>Use a channel where your account can post, or create a dedicated one in the app.</p></div></li>
+      <li><div><h3>Choose a folder and start</h3><p>Confirm <strong>Start Uploading</strong>, then add files. Keep TeleCloud running to watch for changes.</p></div></li>
+    </ol>
+  </section>
+  <aside class="details shell" aria-label="Release details">
+    <p><strong>About this download.</strong> This ad hoc build is not notarized. It uploads from a regular folder. Finder Locations integration requires a separately provisioned build of the same app.</p>
+    <p><strong>Folder upload behavior.</strong> TeleCloud watches visible files at the top level, up to 2 GB each. Sign in and choose the folder again after quitting.</p>
+  </aside>
+</main>
+<footer class="shell"><span>TeleCloud by <strong>Astlin Dijo</strong></span><a href="https://github.com/astlindijo/TeleCloud/blob/main/LICENSE">MIT License</a></footer>
+</body>
+</html>

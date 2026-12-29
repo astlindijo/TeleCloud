@@ -17,8 +17,8 @@ nav a:hover{text-decoration:underline}
 .hero .eyebrow{color:#b7c8ff;display:flex;align-items:center;gap:.55rem}
 .eyebrow span{width:.42rem;height:.42rem;border-radius:50%;background:#8ab9ff}
 h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(3rem,9.1vw,8rem);letter-spacing:-.085em;line-height:.96;margin-bottom:1.35rem}
-.promise{font-size:clamp(1.35rem,2.65vw,2.35rem);font-weight:620;letter-spacing:-.045em;line-height:1.13;max-width:19ch;margin-bottom:1rem}
+h1{font-size:clamp(3rem,9.1vw,8rem);letter-spacing:-.052em;line-height:.96;margin-bottom:1.35rem}
+.promise{font-size:clamp(1.35rem,2.65vw,2.35rem);font-weight:620;letter-spacing:-.026em;line-height:1.13;max-width:19ch;margin-bottom:1rem}
 .intro{color:#c7d5f8;max-width:37ch;margin-bottom:1.6rem}
 .download{display:inline-flex;align-items:center;gap:.6rem;min-height:3.25rem;padding:.65rem 1.15rem;border-radius:.75rem;background:#fff;color:#15327b;text-decoration:none;font-weight:750;transition:transform .2s,background .2s}
 .download:hover{transform:translateY(-3px);background:#e6eeff}
@@ -32,7 +32,7 @@ h1{font-size:clamp(3rem,9.1vw,8rem);letter-spacing:-.085em;line-height:.96;margi
 .orbit:after{inset:-26%}
 .setup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,8vw,7rem);padding-block:clamp(3.5rem,8vw,7rem);scroll-margin:1rem}
 .setup .eyebrow{color:var(--blue)}
-h2{font-size:clamp(2rem,4.7vw,4.1rem);letter-spacing:-.07em;line-height:1.04;margin-bottom:1.15rem}
+h2{font-size:clamp(2rem,4.7vw,4.1rem);letter-spacing:-.045em;line-height:1.04;margin-bottom:1.15rem}
 .support,.setup li p,.details{color:var(--muted)}
 .support{max-width:36ch;margin-bottom:0}
 .setup ol{margin:0;padding:0;list-style:none;counter-reset:steps}
